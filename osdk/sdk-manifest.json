@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-moex-v1",
+  "ontologyApiName": "comJunkawasakiMoex",
+  "ontologySha256": "441a945357eecf5eedad27a8a3d93ad0552dae070a3e78707c2e6e993b0fcb0c",
+  "ontologyMetadataSha256": "6f9a2c280a8824cfb95051ba47328a1121677e1cdd76ec970119a6d8e4f3f1f1",
+  "sdkTreeSha256": "38a734c68d3aa81bd582e2ebd9b91a3471e105ed19da3a11947d4ecaa5683233",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "18633dd1c07283cb9260d993ac405ea333558b6845d41c4700540fc70733625f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "63525a9d70c0dd3c5a20d8cc7cef071b3bd43eb29ae888859810a1274f5d4b33"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "15609488023e5aa855676d1a3d82d4a9583b724f845674d21fb911e1ac4cea12"
+    },
+    {
+      "path": "sdk/ontology/actions/activateHedging.ts",
+      "sha256": "e78aa728b8f9113acd2dac35f097ab4180c77b0bc9edcde3e69e9b94824f8647"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateWorker.ts",
+      "sha256": "246a8cf1b47587d1d3e64495ac920eccc2eed88eea91de9757714fdf0b06e135"
+    },
+    {
+      "path": "sdk/ontology/actions/establishTransport.ts",
+      "sha256": "33506e05e8fc6cf89af5b2bd995a9bb351236f3eb6a599c326eed785518e8cf1"
+    },
+    {
+      "path": "sdk/ontology/actions/publishModelArtifact.ts",
+      "sha256": "874448fc910feca5cb67a764947404a8d9044e8fa6b7f4b66ce00e36270dc605"
+    },
+    {
+      "path": "sdk/ontology/actions/registerExpertWorker.ts",
+      "sha256": "2396d19c458b45ab0a659e24f04e1ce61b424970eabbec3d35a5614b186460af"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "814b6fc20ba50cb6207efa5132aee68762f3249f8691d9cb286fbe8d63ef3712"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchPolicy.ts",
+      "sha256": "e6f2a6a77b95b467e347027c2fcb38f447c6a16c29b2be4b3bfc4c4e3d1a7827"
+    },
+    {
+      "path": "sdk/ontology/objects/ExpertWorker.ts",
+      "sha256": "50b844170a49f74f81a6f846fa3296d8fd0e62d3dad2f33531e506ab4da48ec1"
+    },
+    {
+      "path": "sdk/ontology/objects/InferenceHub.ts",
+      "sha256": "28eef073dbff17b83624606431a7dbc248b10a77c3d40cc2fb6eba2beac02a5f"
+    },
+    {
+      "path": "sdk/ontology/objects/MoExModel.ts",
+      "sha256": "5e57359827928c2687e3cb0ffd7cbe3025e18c14edd24cc57f2b81bba781cbde"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "45d39e76c2e95f46ac35c87f35dbbab615cd898db1f6fa4dae96c6d03f5ebda6"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchArtifact.ts",
+      "sha256": "ebd1be0c9b4a8483ab3a3f406bcd170a08c5d148a12ee260c048c1aeab49e584"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "1672483c57256452f7981523e4b57b4dfb01341ab0dec93306ebd61a94ea2d31"
+    },
+    {
+      "path": "sdk/ontology/objects/TransportSession.ts",
+      "sha256": "9fa6a53cbb8a3bb5ae1bb975fe3c2a93e685f21cbbc36f66603fdd02c8e33b01"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/moex
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.moexdistributedinference.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/moex")
+  (:iri-base "https://itonami.cloud/ns/moex-distributed-inference#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :moex-distributed-inference/MoExModel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :moex-distributed-inference/entityId)
+    (:required [:moex-distributed-inference/entityId :moex-distributed-inference/modelFamily :moex-distributed-inference/modelVariant :moex-distributed-inference/totalParamCount :moex-distributed-inference/activeParamCount :moex-distributed-inference/expertCount :moex-distributed-inference/quantizationBits])
+    (:invariant "totalParamCount > activeParamCount && quantizationBits in {4, 8, 16}")
+    (:meaning "Enforces that totalParamCount equals activeParamCount plus expert-specific parameters, and that quantizationBits is a valid power of two."))
+
+  (class :moex-distributed-inference/InferenceHub
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :moex-distributed-inference/entityId)
+    (:required [:moex-distributed-inference/entityId :moex-distributed-inference/hubLabel :moex-distributed-inference/sharedParamCount :moex-distributed-inference/routerType :moex-distributed-inference/attentionHeadCount :moex-distributed-inference/layerNormCount :moex-distributed-inference/isActive])
+    (:invariant "assignedHub != null && assignedWorkers.count >= 0")
+    (:meaning "Ensures each ExpertWorker is bound to exactly one InferenceHub and that the hub tracks all assigned workers."))
+
+  (class :moex-distributed-inference/ExpertWorker
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :moex-distributed-inference/entityId)
+    (:required [:moex-distributed-inference/entityId :moex-distributed-inference/workerLabel :moex-distributed-inference/expertParamCount :moex-distributed-inference/gpuBackend :moex-distributed-inference/computeShaderCount :moex-distributed-inference/isConnected :moex-distributed-inference/lastPing])
+    (:invariant "isEstablished == true -> carryingHub.isActive && assignedWorkers.exists(w -> w.isConnected)")
+    (:meaning "Guarantees that a TransportSession cannot be established unless both the hub and at least one worker are active."))
+
+  (class :moex-distributed-inference/TransportSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :moex-distributed-inference/entityId)
+    (:required [:moex-distributed-inference/entityId :moex-distributed-inference/sessionLabel :moex-distributed-inference/protocolVersion :moex-distributed-inference/transportLatencyMs :moex-distributed-inference/bytesSent :moex-distributed-inference/bytesReceived :moex-distributed-inference/isEstablished])
+    (:invariant "hedgeThresholdMs > 0 && tailLatencyTargetMs >= hedgeThresholdMs")
+    (:meaning "Validates that hedgeThresholdMs is positive and tailLatencyTargetMs is greater than or equal to hedgeThresholdMs."))
+
+  (class :moex-distributed-inference/DispatchPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :moex-distributed-inference/entityId)
+    (:required [:moex-distributed-inference/entityId :moex-distributed-inference/policyLabel :moex-distributed-inference/hedgingEnabled :moex-distributed-inference/hedgeThresholdMs :moex-distributed-inference/maxConcurrentDispatches :moex-distributed-inference/tailLatencyTargetMs :moex-distributed-inference/isActive])
+    (:invariant "isPublished == true -> documentedArtifacts.exists(a -> a.doi != null)")
+    (:meaning "Prevents a MoExModel from being marked published unless at least one ResearchArtifact with a DOI is linked."))
+
+  (class :moex-distributed-inference/ResearchArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :moex-distributed-inference/entityId)
+    (:required [:moex-distributed-inference/entityId :moex-distributed-inference/artifactLabel :moex-distributed-inference/artifactType :moex-distributed-inference/doi :moex-distributed-inference/citationCount :moex-distributed-inference/isPeerReviewed :moex-distributed-inference/publishedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A research artifact such as the arXiv paper, bibliography, or documentation associated with the MoEx system."))
+
+  (relation :moex-distributed-inference/hostedModel
+    (:from :moex-distributed-inference/InferenceHub)
+    (:to :moex-distributed-inference/MoExModel)
+    (:foreign-key :moex-distributed-inference/entityId))
+
+  (relation :moex-distributed-inference/assignedExpert
+    (:from :moex-distributed-inference/InferenceHub)
+    (:to :moex-distributed-inference/ExpertWorker)
+    (:foreign-key :moex-distributed-inference/entityId))
+
+  (relation :moex-distributed-inference/carriedSession
+    (:from :moex-distributed-inference/InferenceHub)
+    (:to :moex-distributed-inference/TransportSession)
+    (:foreign-key :moex-distributed-inference/entityId))
+
+  (relation :moex-distributed-inference/governedPolicy
+    (:from :moex-distributed-inference/InferenceHub)
+    (:to :moex-distributed-inference/DispatchPolicy)
+    (:foreign-key :moex-distributed-inference/entityId))
+
+  (relation :moex-distributed-inference/documentedArtifact
+    (:from :moex-distributed-inference/MoExModel)
+    (:to :moex-distributed-inference/ResearchArtifact)
+    (:foreign-key :moex-distributed-inference/entityId))
+
+  (cross-relation :moex-distributed-inference/moexDistributedInferenceToRepositoryAnchor
+    (:from :moex-distributed-inference/MoExModel)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :moex-distributed-inference/repositoryAnchorId))
+
+  (cross-relation :moex-distributed-inference/moexDistributedInferenceToCanonicalParent
+    (:from :moex-distributed-inference/MoExModel)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :moex-distributed-inference/canonicalTargetId))
+
+  (action :moex-distributed-inference/register-expert-worker
+    (:target :moex-distributed-inference/ExpertWorker)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new browser tab as an expert worker connected to the inference hub."))
+
+  (action :moex-distributed-inference/activate-hedging
+    (:target :moex-distributed-inference/DispatchPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable hedged dispatch on the policy to mitigate tail latency across expert workers."))
+
+  (action :moex-distributed-inference/establish-transport
+    (:target :moex-distributed-inference/TransportSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new binary WebSocket transport session between hub and workers."))
+
+  (action :moex-distributed-inference/publish-model-artifact
+    (:target :moex-distributed-inference/MoExModel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark the MoE model artifact as published and link associated research documentation."))
+
+  (action :moex-distributed-inference/deactivate-worker
+    (:target :moex-distributed-inference/ExpertWorker)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Disconnect and deactivate an expert worker tab from the inference hub."))
+
+)
